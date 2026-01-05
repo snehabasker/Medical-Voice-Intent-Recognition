@@ -1,11 +1,4 @@
 """
-Medical Voice Command Intent Recognition System
-Author: Sneha Basker
-Date: January 2026
-
-Speech-to-intent pipeline for medical voice commands.
-Direct application: Radiology transcription systems like Gleamer Voice.
-
 Pipeline:
 Speech Input → Whisper (Speech-to-Text) → BERT (Intent Classification) 
 → Entity Extraction → Structured Report Output
@@ -20,10 +13,7 @@ from datetime import datetime
 from gtts import gTTS
 import os
 
-# ============================================================================
 # CONFIGURATION
-# ============================================================================
-
 # Medical command intent categories
 MEDICAL_INTENTS = [
     "ADD_FINDING",       # "Add finding pneumonia"
@@ -55,10 +45,8 @@ DEMO_COMMANDS = [
     "Finalize report"
 ]
 
-# ============================================================================
-# LOAD MODELS
-# ============================================================================
 
+# LOAD MODELS
 print("="*60)
 print("LOADING MODELS")
 print("="*60)
@@ -66,7 +54,7 @@ print("="*60)
 # Load Whisper model for speech-to-text
 print("\n[1/2] Loading Whisper model...")
 whisper_model = whisper.load_model("base")  # Options: tiny, base, small, medium, large
-print("✓ Whisper loaded (base model)")
+print(" * Whisper loaded (base model)")
 
 # Load zero-shot classifier for intent recognition
 print("\n[2/2] Loading BERT classifier...")
@@ -74,7 +62,7 @@ intent_classifier = pipeline(
     "zero-shot-classification", 
     model="facebook/bart-large-mnli"
 )
-print("✓ BERT classifier loaded")
+print(" * BERT classifier loaded")
 
 print("\n" + "="*60)
 print(f"Models loaded successfully!")
@@ -82,10 +70,8 @@ print(f"PyTorch version: {torch.__version__}")
 print(f"CUDA available: {torch.cuda.is_available()}")
 print("="*60)
 
-# ============================================================================
-# PIPELINE FUNCTIONS
-# ============================================================================
 
+# PIPELINE FUNCTIONS
 def speech_to_text(audio_file_path):
     """
     Convert speech audio to text using Whisper.
@@ -98,9 +84,6 @@ def speech_to_text(audio_file_path):
         text: Transcribed text
     """
     import librosa
-    
-    # Load audio with librosa at 16kHz (Whisper's sample rate)
-    # This works without FFmpeg!
     audio, sr = librosa.load(audio_file_path, sr=16000)
     
     # Transcribe the audio array directly
@@ -325,11 +308,7 @@ def generate_complete_report(results):
     
     return report
 
-
-# ============================================================================
 # CREATE DEMO AUDIO FILES
-# ============================================================================
-
 def create_demo_audio_files():
     """
     Generate demo audio files using text-to-speech.
@@ -352,17 +331,13 @@ def create_demo_audio_files():
         tts = gTTS(text=command, lang='en', slow=False)
         tts.save(filename)
         audio_files.append(filename)
-        print(f"✓ Generated: {filename}")
+        print(f" * Generated: {filename}")
         print(f"  Text: \"{command}\"\n")
     
     print(f"Created {len(audio_files)} demo audio files")
     return audio_files
 
-
-# ============================================================================
 # EVALUATION
-# ============================================================================
-
 def evaluate_results(results, ground_truth):
     """
     Evaluate intent classification accuracy.
@@ -386,7 +361,7 @@ def evaluate_results(results, ground_truth):
         is_correct = predicted == expected
         correct += is_correct
         
-        status = "✓" if is_correct else "✗"
+        status = " *" if is_correct else "✗"
         print(f"{status} Command {i}: {predicted} {'==' if is_correct else '!='} {expected}")
     
     accuracy = (correct / total) * 100
@@ -410,11 +385,7 @@ def evaluate_results(results, ground_truth):
     
     return metrics
 
-
-# ============================================================================
 # MAIN EXECUTION
-# ============================================================================
-
 def main():
     """
     Main function to run the complete pipeline demonstration.
@@ -464,7 +435,7 @@ def main():
     print("PROJECT SUMMARY")
     print("="*60 + "\n")
     
-    print("✅ Built complete speech-to-intent pipeline for medical voice commands")
+    print(" Built complete speech-to-intent pipeline for medical voice commands")
     print("\nPipeline Components:")
     print("  1. Speech-to-Text: OpenAI Whisper (base model)")
     print("  2. Intent Classification: BERT zero-shot classification")
@@ -478,11 +449,11 @@ def main():
     print(f"  • Entity extraction rate: {metrics['entity_extraction_rate']:.1f}%")
     
     print("\nDirect Applicability to Gleamer Voice:")
-    print("  ✓ Speech-to-text processing")
-    print("  ✓ Medical intent recognition")
-    print("  ✓ Entity extraction from medical terminology")
-    print("  ✓ Structured report generation")
-    print("  ✓ Real-time command processing")
+    print("   * Speech-to-text processing")
+    print("   * Medical intent recognition")
+    print("   * Entity extraction from medical terminology")
+    print("   * Structured report generation")
+    print("   * Real-time command processing")
     
     print("\nTechnologies Demonstrated:")
     print("  • OpenAI Whisper")
